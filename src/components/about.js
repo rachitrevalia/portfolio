@@ -8,10 +8,15 @@ function About() {
 
   useEffect(() => {
     const phrases = [
+
       "Data Engineer",
-      "Data Scientist",
-      "Full-Stack Developer",
-      "Python Developer"
+
+      "AI Engineer",
+
+      "Python Developer",
+
+      "Software Developer"
+
     ];
 
     const handleTyping = () => {
@@ -44,23 +49,37 @@ function About() {
             <span className="cursor">|</span>
           </h2>
           <p>
-            Full-stack developer and data engineer currently pursuing my degree in
-            Information and Communication Technology with a focus on Applied Data Sciences
-            and Artificial Intelligence. My work combines backend development, data processing,
-            and modern web technologies to build functional applications. I build systems that turn
-            complex, multi-source data into decisions people actually use.
+            I'm a final-year Information and Communication Technology student at
+
+            JAMK University of Applied Sciences, specialising in Data Analysis
+
+            and Artificial Intelligence. I enjoy building software that connects
+
+            data, backend systems, and AI to solve practical problems.
           </p>
           <p>
-            I work primarily with Python (FastAPI, Django, Flask), SQL,
-            and React/TypeScript, with hands-on experience across the full stack —
-            from ETL pipeline design and machine learning model deployment to
-            frontend dashboards and Linux server operations. Most recently I worked on
-            AI inference optimisation and biometric data integration for a real-world
-            esports coaching platform.
+            My experience spans Python, SQL, FastAPI, PostgreSQL, React, and
+
+            machine learning. Through industry projects at Breda University of
+
+            Applied Sciences, I've worked on data engineering pipelines,
+
+            multi-source data integration, computer vision, and AI-powered
+
+            applications. I've also gained experience developing backend
+
+            services, building web applications, and deploying solutions
+
+            in Linux environments.
           </p>
           <p>
-            Currently expanding my knowledge in data engineering, API development, and exploring
-            modern technologies. I care about building things that work in the real world, not just in demos.
+            I'm particularly interested in data engineering, AI engineering,
+
+            and backend development. I enjoy exploring new technologies,
+
+            tackling unfamiliar challenges, and turning ideas into reliable,
+
+            practical applications.
           </p>
         </div>
 
