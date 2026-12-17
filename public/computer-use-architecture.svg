@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-label="Architecture: discovery uses an LLM once, the result is saved as a typed capability artifact, and replay runs it deterministically with no LLM. Guardrails and human handoff wrap both.">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2f7bff"/>
+    </marker>
+    <style>
+      text { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; fill: #b8b8c0; }
+      .h  { font-size: 15px; font-weight: 700; letter-spacing: 1.5px; fill: #2f7bff; }
+      .t  { font-size: 17px; fill: #ffffff; font-weight: 600; }
+      .s  { font-size: 14px; fill: #b8b8c0; }
+      .tag{ font-size: 13px; font-weight: 700; fill: #000; }
+      .box{ fill: #0b0b0d; stroke: #222226; stroke-width: 1.5; }
+      .line{ stroke: #2f7bff; stroke-width: 2; fill: none; }
+      .lbl{ font-size: 13px; fill: #7d7d88; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="680" fill="#000"/>
+
+  <!-- Discovery -->
+  <rect class="box" x="40" y="40" width="320" height="270" rx="14"/>
+  <text class="h" x="64" y="76">1  DISCOVERY</text>
+  <rect x="64" y="90" width="150" height="24" rx="12" fill="#2f7bff"/>
+  <text class="tag" x="139" y="107" text-anchor="middle">LLM USED ONCE</text>
+  <text class="t" x="64" y="152">Plain-English goal</text>
+  <text class="s" x="64" y="175">e.g. "open a Money Market account"</text>
+  <text class="t" x="64" y="213">Gemini decision loop</text>
+  <text class="s" x="64" y="236">observe, decide, act, repeat</text>
+  <text class="t" x="64" y="274">Playwright browser</text>
+  <text class="s" x="64" y="297">reads the page like a person would</text>
+
+  <!-- Artifact -->
+  <rect class="box" x="440" y="40" width="320" height="270" rx="14"/>
+  <text class="h" x="464" y="76">2  CAPABILITY ARTIFACT</text>
+  <text class="t" x="464" y="125">Typed, versioned JSON</text>
+  <text class="s" x="464" y="148">schema validated with Pydantic</text>
+  <text class="t" x="464" y="186">Parameters, not values</text>
+  <text class="s" x="464" y="209">"12345" becomes {member_id}</text>
+  <text class="t" x="464" y="247">Secrets by reference</text>
+  <text class="s" x="464" y="270">{{secret:password}} from env vars</text>
+  <text class="s" x="464" y="293">locator tier recorded for each step</text>
+
+  <!-- Replay -->
+  <rect class="box" x="840" y="40" width="320" height="270" rx="14"/>
+  <text class="h" x="864" y="76">3  REPLAY</text>
+  <rect x="864" y="90" width="150" height="24" rx="12" fill="#ffffff"/>
+  <text class="tag" x="939" y="107" text-anchor="middle">NO LLM CALLS</text>
+  <text class="t" x="864" y="152">Inputs substituted</text>
+  <text class="s" x="864" y="175">same capability, new member or amount</text>
+  <text class="t" x="864" y="213">Recorded locators</text>
+  <text class="s" x="864" y="236">no searching, no re-reasoning</text>
+  <text class="t" x="864" y="274">Three outcomes</text>
+  <text class="s" x="864" y="297">success, business outcome, hard failure</text>
+
+  <!-- arrows between top boxes -->
+  <path class="line" d="M360 175 L440 175" marker-end="url(#arr)"/>
+  <text class="lbl" x="400" y="165" text-anchor="middle">saved</text>
+  <path class="line" d="M760 175 L840 175" marker-end="url(#arr)"/>
+  <text class="lbl" x="800" y="165" text-anchor="middle">loaded</text>
+
+  <!-- Target app -->
+  <rect class="box" x="40" y="400" width="1120" height="84" rx="14"/>
+  <text class="h" x="64" y="436">TARGET APP</text>
+  <text class="t" x="64" y="466">LegacyBank teller terminal: no API, no test IDs, table layout, content inside an iframe</text>
+
+  <path class="line" d="M200 310 L200 400" marker-end="url(#arr)"/>
+  <text class="lbl" x="214" y="360">drives the UI</text>
+  <path class="line" d="M1000 310 L1000 400" marker-end="url(#arr)"/>
+  <text class="lbl" x="1014" y="360">drives the UI</text>
+
+  <!-- Guardrails and handoff -->
+  <rect class="box" x="40" y="530" width="550" height="110" rx="14"/>
+  <text class="h" x="64" y="566">GUARDRAILS</text>
+  <text class="t" x="64" y="596">Host allowlist, checked after every step</text>
+  <text class="s" x="64" y="619">risky actions need explicit confirmation, secrets redacted from logs</text>
+
+  <rect class="box" x="610" y="530" width="550" height="110" rx="14"/>
+  <text class="h" x="634" y="566">HUMAN HANDOFF</text>
+  <text class="t" x="634" y="596">Pause, human acts in the same browser, resume</text>
+  <text class="s" x="634" y="619">escalation is bounded to one attempt per run</text>
+</svg>

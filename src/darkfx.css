@@ -1,0 +1,208 @@
+
+body[data-theme='dark'] {
+  --accent: #2f7bff;
+  --accent-dark: #5b9bff;
+  --accent-glow: rgba(47, 123, 255, 0.12);
+  --bg: #000000;
+  --bg-card: #0b0b0d;
+  --bg-header: #000000;
+  --bg-subtle: #111114;
+  --border: #222226;
+  --text-primary: #ffffff;
+  --text-body: #b8b8c0;
+  --text-muted: #7d7d88;
+  background: #000;
+}
+
+/* ---- Background: faint dot grid that drifts very slowly ------------------- */
+body[data-theme='dark']::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 0%, transparent 78%);
+  animation: fx-drift 40s linear infinite;
+}
+
+@keyframes fx-drift {
+  to { background-position: 28px 28px; }
+}
+
+/* Remove the old decorative blob */
+body[data-theme='dark'] .blob-container { display: none; }
+
+/* ---- Header ---------------------------------------------------------------- */
+body[data-theme='dark'] header {
+  background: rgba(0, 0, 0, 0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #1a1a1e;
+}
+
+body[data-theme='dark'] .logo span { color: var(--accent); }
+
+/* Nav links: blue underline slides in from the left on hover */
+body[data-theme='dark'] nav a:not(.resume-btn) {
+  position: relative;
+}
+
+body[data-theme='dark'] nav a:not(.resume-btn)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+body[data-theme='dark'] nav a:not(.resume-btn):hover::after {
+  transform: scaleX(1);
+}
+
+/* ---- Hero: staggered reveal on page load ------------------------------------ */
+body[data-theme='dark'] .about-text > * {
+  animation: fx-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+body[data-theme='dark'] .about-text > *:nth-child(1) { animation-delay: 0.05s; }
+body[data-theme='dark'] .about-text > *:nth-child(2) { animation-delay: 0.18s; }
+body[data-theme='dark'] .about-text > *:nth-child(3) { animation-delay: 0.30s; }
+body[data-theme='dark'] .about-text > *:nth-child(4) { animation-delay: 0.42s; }
+body[data-theme='dark'] .about-text > *:nth-child(5) { animation-delay: 0.54s; }
+body[data-theme='dark'] .about-text > *:nth-child(6) { animation-delay: 0.66s; }
+body[data-theme='dark'] .about-text > *:nth-child(7) { animation-delay: 0.78s; }
+
+@keyframes fx-rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+body[data-theme='dark'] .typing-text { color: var(--accent); }
+body[data-theme='dark'] .cursor { color: #fff; }
+
+body[data-theme='dark'] .about-text strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ---- Photo: plain blue ring, gentle float ----------------------------------- */
+body[data-theme='dark'] .photo-ring {
+  background: var(--accent);
+  animation: fx-float 6s ease-in-out infinite;
+}
+
+@keyframes fx-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+/* ---- Section titles: blue underline draws in ------------------------------- */
+body[data-theme='dark'] main section h2::after {
+  background: var(--accent);
+  box-shadow: none;
+  transform-origin: left;
+  animation: fx-underline 0.9s ease-out 0.2s both;
+}
+
+@keyframes fx-underline {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ---- Cards: lift and blue border on hover ----------------------------------- */
+body[data-theme='dark'] .card,
+body[data-theme='dark'] .prcard,
+body[data-theme='dark'] .pj-card,
+body[data-theme='dark'] .contact-card,
+body[data-theme='dark'] .cv-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: none;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+body[data-theme='dark'] .card:hover,
+body[data-theme='dark'] .prcard:hover,
+body[data-theme='dark'] .pj-card:hover,
+body[data-theme='dark'] .contact-card:hover,
+body[data-theme='dark'] .cv-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+/* ---- Buttons: solid blue, flips to white on hover ---------------------------- */
+body[data-theme='dark'] .resume-btn,
+body[data-theme='dark'] .pd-btn-primary,
+body[data-theme='dark'] .know-more-btn {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: none;
+  border: 1px solid var(--accent);
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+body[data-theme='dark'] .resume-btn:hover,
+body[data-theme='dark'] .pd-btn-primary:hover,
+body[data-theme='dark'] .know-more-btn:hover {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+  transform: translateY(-2px);
+}
+
+body[data-theme='dark'] .pd-btn-ghost {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #3a3a42;
+  transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+body[data-theme='dark'] .pd-btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ---- Skill bars: fill in from the left on load ------------------------------- */
+body[data-theme='dark'] .bar-fill {
+  background: var(--accent);
+  box-shadow: none;
+  transform-origin: left;
+  animation: fx-fill 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both;
+}
+
+@keyframes fx-fill {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ---- Small touches ------------------------------------------------------------ */
+body[data-theme='dark'] ::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+body[data-theme='dark'] { scrollbar-color: #2a2a30 #000; }
+body[data-theme='dark'] ::-webkit-scrollbar { width: 10px; }
+body[data-theme='dark'] ::-webkit-scrollbar-track { background: #000; }
+body[data-theme='dark'] ::-webkit-scrollbar-thumb { background: #2a2a30; border-radius: 10px; }
+body[data-theme='dark'] ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ---- Respect "reduce motion" -------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  body[data-theme='dark']::before,
+  body[data-theme='dark'] .about-text > *,
+  body[data-theme='dark'] .photo-ring,
+  body[data-theme='dark'] main section h2::after,
+  body[data-theme='dark'] .bar-fill {
+    animation: none !important;
+  }
+}

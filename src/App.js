@@ -1,26 +1,65 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Header from './components/header';
 import About from './components/about';
 import Education from './components/education';
 import Experience from './components/experience';
 import Skills from './components/skills';
 import Projects from './components/projects';
+import ProjectDetail from './components/projectDetail';
+import CvSection from './components/cvdownload';
 import Contact from './components/contacts';
 import './styles.css';
+import './advanced.css';
+import './sizing.css';
+import './darkfx.css';
+
+const getProjectSlug = () => {
+  const match = window.location.hash.match(/^#\/project\/([\w-]+)/);
+  return match ? match[1] : null;
+};
+
+document.body.setAttribute('data-theme', 'dark');
 
 function App() {
-  const [dark, setDark] = useState(() => {
-    return localStorage.getItem('theme') === 'dark';
-  });
+  const [projectSlug, setProjectSlug] = useState(getProjectSlug);
+  const previousSlug = useRef(projectSlug);
 
   useEffect(() => {
-    document.body.setAttribute('data-theme', dark ? 'dark' : 'light');
-    localStorage.setItem('theme', dark ? 'dark' : 'light');
-  }, [dark]);
+    const root = document.documentElement;
+    const onMove = (e) => {
+      root.style.setProperty('--mx', `${e.clientX}px`);
+      root.style.setProperty('--my', `${e.clientY}px`);
+    };
+    window.addEventListener('mousemove', onMove, { passive: true });
+    return () => window.removeEventListener('mousemove', onMove);
+  }, []);
+
+  useEffect(() => {
+    const onHashChange = () => setProjectSlug(getProjectSlug());
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  // Scroll handling when switching between the home page and a project page
+  useEffect(() => {
+    if (projectSlug) {
+      window.scrollTo(0, 0);
+    } else {
+      const id = window.location.hash.replace('#', '');
+      const target = id ? document.getElementById(id) : null;
+      if (target) {
+        target.scrollIntoView();
+      } else if (previousSlug.current) {
+        const projects = document.getElementById('projects');
+        if (projects) projects.scrollIntoView();
+      }
+    }
+    previousSlug.current = projectSlug;
+  }, [projectSlug]);
 
   return (
     <div className="App">
-      <Header toggleTheme={() => setDark(d => !d)} isDark={dark} />
+      <Header />
       <main>
         <div className="blob-container">
           <svg viewBox="0 0 120 120">
@@ -32,12 +71,20 @@ function App() {
             />
           </svg>
         </div>
-        <About />
-        <Education />
-        <Experience />
-        <Skills />
-        <Projects />
-        <Contact />
+
+        {projectSlug ? (
+          <ProjectDetail slug={projectSlug} />
+        ) : (
+          <>
+            <About />
+            <Education />
+            <Experience />
+            <Skills />
+            <Projects />
+            <CvSection />
+            <Contact />
+          </>
+        )}
       </main>
     </div>
   );

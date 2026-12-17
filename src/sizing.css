@@ -1,0 +1,111 @@
+
+html {
+  font-size: 106.25%;
+}
+
+/* ---------------------------------------------------------- wider content */
+main section {
+  max-width: 1120px;
+}
+.about-content {
+  max-width: 1120px;
+}
+
+/* ----------------------------------------- use YOUR theme on new components */
+body,
+body[data-theme='dark'] {
+  --pd-accent: var(--accent);
+  --pd-accent-hover: var(--accent-dark);
+  --pd-accent-soft: var(--accent-glow);
+  --pd-card: var(--bg-card);
+  --pd-surface: var(--bg-subtle);
+  --pd-text: var(--text-primary);
+  --pd-muted: var(--text-muted);
+  --pd-border: var(--border);
+  --pd-shadow: var(--shadow-sm);
+  --pd-shadow-hover: var(--shadow-md);
+  --pd-industry: var(--accent);
+}
+
+/* dark text on the teal accent, like your other buttons (and no invisible hover text) */
+body[data-theme] .pd-btn-primary,
+body[data-theme] .pd-btn-primary:hover,
+body[data-theme] .pj-filter.active,
+body[data-theme] .pd-gallery-nav {
+  color: #0d1b2a;
+}
+.pd-btn-ghost:hover {
+  color: var(--accent-dark);
+}
+.pj-chips-soft li,
+.pd-highlight strong {
+  color: var(--accent-dark);
+}
+
+/* header is sticky (not fixed), so the project page needs no big top gap */
+.pd-page {
+  padding-top: 3rem;
+}
+
+/* ------------------------------------------------- education / experience */
+/* these classes had no layout CSS before: title and date now sit on one row */
+.education-header,
+.experience-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+.education-year,
+.experience-year {
+  display: inline-block;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.education-location {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.company,
+.education-degree {
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.card p,
+.experience-description {
+  line-height: 1.7;
+}
+
+/* ------------------------------------------------------------------ skills */
+.skills-layout-option-2 .skills-category h3 {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* ----------------------------------------------------------------- contact */
+.contact-card p {
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------- your photo */
+.photo-ring {
+  width: clamp(250px, 28vw, 360px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+@media (max-width: 768px) {
+  .photo-ring {
+    width: clamp(200px, 55vw, 280px);
+  }
+}
+
+/* Vertical position of your photo inside the circle.
+   0% = top of the photo shown, 100% = bottom shown.
+   HIGHER number = you move UP in the circle. Was 15%. Try 30%, 40%, 50%. */
+.about-photo img {
+  object-position: center 35%;
+}

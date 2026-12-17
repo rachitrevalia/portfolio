@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import Icon from './icons';
 
-function Header({ toggleTheme, isDark }) {
+function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -25,22 +26,12 @@ function Header({ toggleTheme, isDark }) {
         <a href="#skills" onClick={closeMenu}>Skills</a>
         <a href="#projects" onClick={closeMenu}>Projects</a>
         <a href="#contact" onClick={closeMenu}>Contact</a>
-        <a
-          href={`${process.env.PUBLIC_URL}/Rachit_Revalia_Resume.pdf`}
-          download="Rachit Revalia.pdf"
-          className="resume-btn small"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={closeMenu}
-        >
-          📄 Download CV
+        <a href="#cv" className="resume-btn small" onClick={closeMenu}>
+          <Icon name="download" size={16} /> Download CV
         </a>
       </nav>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-        <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
-          {isDark ? '☀️' : '🌙'}
-        </button>
         <button className="burger-menu" onClick={toggleMenu} aria-label="Toggle menu">
           <span className={isMenuOpen ? 'burger-line open' : 'burger-line'}></span>
           <span className={isMenuOpen ? 'burger-line open' : 'burger-line'}></span>
